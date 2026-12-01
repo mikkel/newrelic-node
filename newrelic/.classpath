@@ -6,7 +6,6 @@
 	<classpathentry kind="lib" path="lib/mina-core-1.1.7.jar" sourcepath="/home/mrege/Temporales/mina-1.1.7/mina-core-1.1.7-sources.jar"/>
 	<classpathentry kind="lib" path="lib/mina-integration-jmx-1.1.7.jar"/>
 	<classpathentry kind="lib" path="lib/newrelic.jar"/>
-	<classpathentry kind="lib" path="lib/commons-lang-2.6.jar"/>
 	<classpathentry kind="lib" path="lib/commons-logging-1.0.3.jar"/>
 	<classpathentry kind="lib" path="lib/mina-filter-compression-1.1.7.jar"/>
 	<classpathentry kind="lib" path="lib/slf4j-api-1.6.1.jar"/>

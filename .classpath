@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
 	<classpathentry kind="src" path="newrelic/src"/>
-	<classpathentry kind="lib" path="newrelic/lib/commons-lang-2.6.jar"/>
 	<classpathentry kind="lib" path="newrelic/lib/commons-logging-1.0.3.jar"/>
 	<classpathentry kind="lib" path="newrelic/lib/guava-r05.jar"/>
 	<classpathentry kind="lib" path="newrelic/lib/newrelic.jar"/>
@@ -14,7 +13,6 @@
 	<classpathentry kind="lib" path="newrelic/lib/mina-integration-jmx-2.0.4.jar"/>
 	<classpathentry kind="lib" path="newrelic/lib/mina-integration-ognl-2.0.4.jar"/>
 	<classpathentry kind="lib" path="newrelic/lib/mina-integration-xbean-2.0.4.jar"/>
-	<classpathentry kind="lib" path="newrelic/lib/mina-statemachine-2.0.4.jar"/>
 	<classpathentry kind="lib" path="newrelic/lib/mina-transport-apr-2.0.4.jar"/>
 	<classpathentry kind="output" path="newrelic/bin"/>
 </classpath>

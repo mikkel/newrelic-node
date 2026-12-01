@@ -64,6 +64,8 @@ Cada timespent es independiente en el dashboard de newrelic, se pueden enviar va
 		calls: number}
 
 ## Entorno de desarrollo:
+Para probar una copia del repositorio, instala las dependencias con `npm ci` en Node 22 o posterior.
+
 Para que no levante el proceso en entorno de desarrollo se puede usar:
 	NODE_ENV=development node app.js
 
