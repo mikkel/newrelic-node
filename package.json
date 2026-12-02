@@ -13,14 +13,11 @@
 , "engines" : ["node >= 0.3.6"]
 , "main" : "./newrelic-node"
 , "dependencies": {
-        "node-logging" : "0.1.x",
-	"request": "2.9.x"
+        "node-logging" : "0.1.x"
 	}
-, "scripts": { "test": "export NODE_ENV=testing && mocha --globals myThis,myHolder,myCallee,State_myThis --reporter spec -t 2000 -s 3000 ${TESTFILE} && echo \"Visite https://rpm.newrelic.com/accounts/39947/applications/841797 para ver las metricas logueadas por los test.\""}
+, "scripts": { "test": "NODE_ENV=testing node --test --test-force-exit ${TESTFILE:-test/test.js}" }
 , "devDependencies": {
-	"mocha" : "0.14.x",
 	"should" : "0.6.x",
-	"sleep" : "1.1.x",
-	"express" : "3.0.x"
+	"express" : "4.22.3"
 	}
 }

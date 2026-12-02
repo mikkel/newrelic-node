@@ -64,6 +64,8 @@ Cada timespent es independiente en el dashboard de newrelic, se pueden enviar va
 		calls: number}
 
 ## Entorno de desarrollo:
+Para probar una copia del repositorio, instala las dependencias con `npm ci` en Node 22 o posterior.
+
 Para que no levante el proceso en entorno de desarrollo se puede usar:
 	NODE_ENV=development node app.js
 
@@ -71,7 +73,7 @@ Para que no levante el proceso en entorno de desarrollo se puede usar:
 JAVA 1.6
 
 ## Como funciona?
-Como newrelic no tiene soporte nativo para nodejs, lo que hace el modulo es levantar un proceso java que loguea en newrelic. El proceso java usa MINA para comunicarse con nodejs.
+Como newrelic no tiene soporte nativo para nodejs, lo que hace el modulo es levantar un proceso java que loguea en newrelic. El proceso Java recibe mensajes JSON UTF-8 delimitados por saltos de línea desde Node.js, por TCP local en 127.0.0.1:9999.
 
 ## Herramientas usadas:
 	Mina (mina.apache.org)
