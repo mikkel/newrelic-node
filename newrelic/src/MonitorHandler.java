@@ -8,9 +8,6 @@ import java.util.Timer;
 import java.util.TimerTask;
 import java.util.concurrent.atomic.AtomicLong;
 
-import org.apache.mina.core.service.IoHandlerAdapter;
-import org.apache.mina.core.session.IoSession;
-import org.apache.mina.transport.socket.SocketSessionConfig;
 
 import com.google.common.collect.Maps;
 import com.newrelic.agent.Agent;
@@ -27,26 +24,16 @@ import com.newrelic.org.json.simple.parser.JSONParser;
 /**
  * Created by: Matias Rege
  */
-public class MonitorHandler extends IoHandlerAdapter {
+public class MonitorHandler {
 	private static final StatsEngine StatsEngine = Agent.instance().getDefaultRPMService().getStatsEngine();
 	private boolean debug;
 	private AtomicLong operations = new AtomicLong(0);
 	private long lastexec = 0;
 	private AtomicLong procTime = new AtomicLong(0);
 	private Timer timer;
-	private int buffer;
 	private SimpleDateFormat sdf = new SimpleDateFormat("[dd/MMM/yyyy:HH:mm:ss Z]"); 
 
-	public void setBuffer(int buffer) {
-		this.buffer = buffer;
-	}
-
-	public void exceptionCaught(IoSession session, Throwable t) throws Exception {
-		t.printStackTrace();
-		session.close(true);
-	}
-
-	public void messageReceived(IoSession session, Object msg) throws Exception {
+	public void messageReceived(String msg) {
 		long begin = System.currentTimeMillis();
 		operations.getAndIncrement();
 		try {
@@ -165,17 +152,12 @@ public class MonitorHandler extends IoHandlerAdapter {
 		reportParserError(message, new Throwable());		
 	}
 
-	public void sessionCreated(IoSession session) throws Exception {
-		((SocketSessionConfig) session.getConfig() ).setReceiveBufferSize( buffer );
-		if (timer == null) {
-			synchronized (this) {
-				if (timer == null) {
-					timer = new Timer("Timer-MonitorHandler", true);
-					timer.schedule(new Stats(),30000,30000);
-				}
-			}
-		}
-	}
+    public synchronized void sessionCreated() {
+        if (timer == null) {
+            timer = new Timer("Timer-MonitorHandler", true);
+            timer.schedule(new Stats(), 30000, 30000);
+        }
+    }
 
 	private static void reportAppError(String logLine, long status, String path, String method, JSONObject timespent) {
 		Map<String, Object> errorParams = Maps.newHashMap();
